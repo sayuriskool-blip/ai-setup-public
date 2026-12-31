@@ -1,0 +1,147 @@
+{
+  "causes": {
+    "not-given": {
+      "name": "It was never told: no rule covers this, or the rule didn't reach it",
+      "sign": "`facts --rule` says the rule was not given, or it stands only in a file the AI never opened.",
+      "test": "`add` the rule to the file it belongs in.",
+      "fix": "The rules file or skill that reaches this kind of chat. Helpers often need it in their own task text.",
+      "known": "Claude Code's Explore and Plan helpers skip CLAUDE.md, and rules tied to a folder load only when files there are used. Codex stops adding AGENTS.md files after 32 KiB in total by default.",
+      "terms": ["not loaded", "isn't following", "InstructionsLoaded", "project_doc_max_bytes", "subdirector", "on demand", "/context", "skip", "startup"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/memory.md", "https://code.claude.com/docs/en/debug-your-config.md"],
+        "codex": ["https://learn.chatgpt.com/docs/agent-configuration/agents-md.md"]
+      },
+      "papers": "AGENTS.md or CLAUDE.md rules files effect on coding agents"
+    },
+    "lost-in-summary": {
+      "name": "The rule was dropped when the chat was summarized (compaction)",
+      "sign": "The chat was summarized before the moment, and the rule or fact is missing from the summary or only a side remark in it.",
+      "test": "`replace` that spot in the summary with a clear version.",
+      "fix": "The main rules file, which comes back after a summary (folder rules may not), or a SessionStart hook for `compact` that brings back what must not get lost.",
+      "known": "Seven models went from 0% to 30% rule violations after one summary. In the check with five of them it was 38% when the summary dropped the rule and 0% when it kept it (arXiv 2606.22528, June 2026).",
+      "terms": ["compact", "summar", "survive", "re-inject", "after compaction", "SessionStart"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/context-window.md", "https://code.claude.com/docs/en/memory.md"],
+        "codex": ["https://learn.chatgpt.com/docs/hooks.md"]
+      },
+      "papers": "agents break rules after context compaction or summarization"
+    },
+    "far-away": {
+      "name": "The rule was there, but too far back to act on",
+      "sign": "The rule was given word for word, but tens of thousands of tokens or many tool calls before the answer.",
+      "test": "`near` with the rule's own words and nothing added. If that helps, a reminder at that spot helps; that the distance was the cause is then likely, not certain.",
+      "fix": "A hook that brings the rule back at the right moment, or a skill that is read when that kind of work starts.",
+      "known": "The same four rules were broken in 38% of runs when they stood in AGENTS.md and in 1.7% when they came as a chat message right before the task (arXiv 2612.09551, December 2026, one open model; the authors call this comparison exploratory).",
+      "terms": ["ignor", "gets lost", "too long", "concise", "adherence", "enforce", "additionalContext", "reminder", "UserPromptSubmit", "task-specific"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/best-practices.md", "https://code.claude.com/docs/en/hooks-guide.md", "https://code.claude.com/docs/en/features-overview.md"],
+        "codex": ["https://learn.chatgpt.com/guides/best-practices.md", "https://learn.chatgpt.com/docs/hooks.md", "https://learn.chatgpt.com/docs/customization/overview.md"]
+      },
+      "papers": "coding agents break rules they can still see, position of instructions in long context"
+    },
+    "conflict": {
+      "name": "Two instructions pull in different directions",
+      "sign": "`facts` shows an older copy of the rules, or another line that points the other way.",
+      "test": "`replace` the line that should lose.",
+      "fix": "Delete or change one of the two lines.",
+      "known": "Within one message the first of two conflicting lines won 72 to 95% of the time in 14 open models; across messages the later one often won (arXiv 2610.33201, October 2026).",
+      "terms": ["contradict", "conflict", "precedence", "override", "arbitrarily", "priority"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/memory.md", "https://code.claude.com/docs/en/best-practices.md"],
+        "codex": ["https://learn.chatgpt.com/docs/agent-configuration/agents-md.md"]
+      },
+      "papers": "conflicting instructions, which one does the language model follow, stale instruction files"
+    },
+    "unclear": {
+      "name": "The rule was there but can be read in a way that allows this",
+      "sign": "A fair reader could follow the words and still do this.",
+      "test": "`replace` the rule with a version that names the exact situation and action.",
+      "fix": "The same place, in better words.",
+      "known": "Official advice for both tools is to write short, specific rules. Anthropic says capital letters and IMPORTANT mostly don't help and can make Claude over-apply a rule.",
+      "terms": ["specific", "concise", "vague", "emphasis", "IMPORTANT", "wording", "clear"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/best-practices.md", "https://code.claude.com/docs/en/memory.md", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md"],
+        "codex": ["https://learn.chatgpt.com/guides/best-practices.md"]
+      },
+      "papers": "ambiguous or underspecified instructions to coding agents"
+    },
+    "own-example": {
+      "name": "It repeats what it did earlier in the same chat",
+      "sign": "`facts --rule` with the mistake's own words finds them in the AI's earlier answers, more than once.",
+      "test": "`replace` those words in its earlier answers with a right version, or with nothing.",
+      "fix": "Correct it at the first mistake, or start a new chat. When it happens in many chats: a hook that checks the answer.",
+      "known": "Models carry errors and habits from their own earlier answers into later ones; leaving those answers out often kept the quality with about an eighth of the text (arXiv 2602.24287, 2026, four models). Anthropic advises a new chat after two failed corrections.",
+      "terms": ["/clear", "failed attempts", "corrected", "pollut", "start over", "fresh", "previous"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/best-practices.md"],
+        "codex": ["https://learn.chatgpt.com/guides/best-practices.md"]
+      },
+      "papers": "language models condition on their own earlier responses, context pollution in multi-turn chats"
+    },
+    "too-many": {
+      "name": "Too many rules at once",
+      "sign": "The rules files are long and the broken rule is one of many.",
+      "test": "`replace` the sections that have nothing to do with this work with nothing.",
+      "fix": "Delete them, or move them into skills or folder rules that load only when needed.",
+      "known": "With 100 simple rules the best models kept up to 99% of them, with 500 the best kept 69% (arXiv 2507.11538, July 2025). A study of 1,650 Claude Code sessions found no effect of rules file size, from 25 to 500 lines, on one simple rule (arXiv 2605.10039, May 2026). So test this instead of assuming it.",
+      "terms": ["200 lines", "too long", "too large", "prune", "remov", "shorten", "adherence", "concise", "long file"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/best-practices.md", "https://code.claude.com/docs/en/memory.md"],
+        "codex": ["https://learn.chatgpt.com/guides/best-practices.md", "https://developers.openai.com/api/docs/guides/latest-model.md"]
+      },
+      "papers": "language models following many instructions at once, too many rules or skills"
+    },
+    "no-check": {
+      "name": "It claimed something without checking",
+      "sign": "The answer claims something that no step before it shows.",
+      "test": "`near` with the one check to do or to name before answering.",
+      "fix": "A script or test that gives a clear yes or no, run by a Stop hook when the answer claims it.",
+      "known": "37% of 435 work reports by coding agents held at least one untrue or unproven claim (arXiv 2611.25760, November 2026). AI judges were weak at spotting a false claim of success even when they read the whole run: at best 0.65 where 0.5 is guessing (arXiv 2606.09863, customer service tasks). A checker built to compare each claim with the records did clearly better than simply asking an AI (arXiv 2611.25760).",
+      "terms": ["verif", "check", "evidence", "done", "Stop hook", "prove", "test"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/best-practices.md", "https://code.claude.com/docs/en/hooks-guide.md"],
+        "codex": ["https://learn.chatgpt.com/guides/best-practices.md", "https://learn.chatgpt.com/docs/hooks.md"]
+      },
+      "papers": "agents claim success without verification, unfaithful completion reports"
+    },
+    "model-or-effort": {
+      "name": "A habit of this model, or too little effort",
+      "sign": "The rule was close and clear, and the vendor's guide names this habit, or it happens in other chats with this model or effort.",
+      "test": "`effort` one level up, or `model`.",
+      "fix": "The setting for this kind of work, or the wording the vendor's guide gives for that habit.",
+      "known": "Anthropic's guides link lower effort to less checking and to stopping early, and list known habits of each model. OpenAI's say that a model thinks more completely at higher effort.",
+      "terms": ["effort", "stops early", "ends a turn", "permission", "guess", "checks its", "verif", "finish", "persist"],
+      "pages": {
+        "claude": ["https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6.md", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6.md", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md"],
+        "codex": ["https://developers.openai.com/api/docs/guides/latest-model.md", "https://developers.openai.com/api/docs/guides/reasoning"]
+      },
+      "papers": "reasoning effort level and agent behavior, stopping early, verification"
+    },
+    "tool-result": {
+      "name": "A tool failed or its result was misread",
+      "sign": "Just before the mistake a tool failed, was cut off, or its output was filtered.",
+      "test": "`replace` that result with the full or correct one.",
+      "fix": "The tool or command itself, or a hook after the tool that points out the problem (in Claude Code PostToolUse, for failed calls PostToolUseFailure).",
+      "known": "Misreading a tool's result was 20 to 34% of critical failures in one study of 170 agent runs (arXiv 2602.02475, February 2026).",
+      "terms": ["truncat", "cut off", "exceeds", "preview", "saved to a file", "tool result", "PostToolUseFailure", "updatedToolOutput", "timeout", "fails"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/tools-reference.md", "https://code.claude.com/docs/en/hooks-guide.md"],
+        "codex": ["https://learn.chatgpt.com/docs/hooks.md"]
+      },
+      "papers": "agents misread tool results, tool errors, truncated or failed tool output"
+    },
+    "not-known-possible": {
+      "name": "It didn't know it could, or didn't have the tool",
+      "sign": "The tool or skill it needed was listed by name only or missing, and it never looked for it.",
+      "test": "`near` with one line that says it can do this and with what.",
+      "fix": "The skill's description (in Codex its name), or one line in the rules file that names the tool for the job.",
+      "known": "Claude Code lists tools that load on demand by name only at first. Skills also show their descriptions, but some are dropped when there are many. Codex CLI lists skills without descriptions by default since version 0.176.0.",
+      "terms": ["skill", "description", "trigger", "ToolSearch", "deferred", "invoke", "omit_skill_descriptions", "discover"],
+      "pages": {
+        "claude": ["https://code.claude.com/docs/en/skills.md", "https://code.claude.com/docs/en/features-overview.md"],
+        "codex": ["https://learn.chatgpt.com/docs/build-skills.md"]
+      },
+      "papers": "agents choosing the right tool or skill from many, tool and skill discovery"
+    }
+  }
+}

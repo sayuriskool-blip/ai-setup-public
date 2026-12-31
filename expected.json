@@ -1,0 +1,38 @@
+{
+  "tools": [
+    "claude",
+    "codex",
+    "gh",
+    "git",
+    "node",
+    "python",
+    "uv",
+    "ffmpeg",
+    "yt-dlp",
+    "ketch",
+    "crw",
+    "ollama",
+    "bob"
+  ],
+  "skills": [
+    "bob",
+    "ketchup",
+    "match-computers",
+    "mistake-auditor",
+    "move-chat",
+    "reframe",
+    "sharpen",
+    "unslop"
+  ],
+  "ignore_skills": [
+    "synced"
+  ],
+  "allowed_differences": [
+    "macbook: missing tool: ffmpeg",
+    "versions: ffmpeg",
+    "versions: bob",
+    "Claude: theme",
+    "Claude: autoUpdatesChannel",
+    "T3 Code: defaultThemeSetAt"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+ "Claude": {
+  "agentPushNotifEnabled": true,
+  "cleanupPeriodDays": 365,
+  "enableWorkflows": true,
+  "theme": "light"
+ },
+ "Claude MCP servers": {
+  "crw": "on"
+ },
+ "Claude hooks": {
+  "SessionStart": "on"
+ },
+ "Claude plugins": {},
+ "Codex": {
+  "model": "gpt-6.3-astra",
+  "model_reasoning_effort": "medium"
+ },
+ "Codex MCP servers": {
+  "node_repl": "on"
+ },
+ "Handy": {
+  "clean-up model": "openai/gpt-oss-120b",
+  "clean-up on": true,
+  "clean-up provider": "groq"
+ },
+ "T3 Code": {
+  "autoResumeLimitedThreads": true,
+  "defaultTheme": "gray-replies",
+  "defaultThemeSetAt": "2026-12-26T16:44:35.883Z",
+  "deviceOnboardingCompleted": true,
+  "enableAgentDeviceAccess": true,
+  "enableDeviceSupport": true,
+  "githubStarPromptDismissed": true,
+  "idleCompaction": "onReturn",
+  "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "snoozeLimitedThreads": true
+ },
+ "problems": [
+  "extra skill for Claude: ultimate-crawler",
+  "extra skill for Codex: ultimate-crawler"
+ ],
+ "time": 1798494740,
+ "versions": {
+  "Claude": "20.3155.2.0",
+  "Handy": "0.10.3",
+  "bob": "1.3",
+  "claude": "2.1.356",
+  "codex": "0.180.0",
+  "crw": "0.61.0",
+  "ffmpeg": "9.0.2",
+  "gh": "2.103.2",
+  "git": "2.52.0",
+  "ketch": "0.22.1",
+  "node": "24.22.1",
+  "ollama": "0.40.25",
+  "python": "3.13.14",
+  "t3": "0.1.18",
+  "uv": "0.14.0",
+  "yt-dlp": "2026.12.12"
+ }
+}

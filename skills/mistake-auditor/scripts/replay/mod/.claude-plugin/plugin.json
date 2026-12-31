@@ -1,0 +1,5 @@
+{
+  "name": "mistake-auditor-replay",
+  "version": "1.0.0",
+  "description": "Used only inside replays: answers every tool call from a recorded or pretend result, so nothing real happens."
+}
